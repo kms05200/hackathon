@@ -39,6 +39,14 @@ src/
   generated/prisma/ # 생성된 Prisma Client (gitignore)
 ```
 
+## 배포
+
+현재는 **DB를 사용하지 않는 상태**라 환경 변수 없이 그대로 배포됩니다 (Vercel 등에서 `next build` 기본 설정).
+Prisma 패키지·스키마·마이그레이션은 나중에 쓸 수 있도록 남아 있지만, 앱 런타임에서는 import하지 않습니다.
+
+> DB를 다시 쓰기 시작할 때: SQLite 파일은 서버리스 배포 환경에서 유지되지 않으므로,
+> 배포용으로는 PostgreSQL(Neon, Supabase, Prisma Postgres 등)로 바꾸고 배포 환경에 `DATABASE_URL`을 설정하세요.
+
 ## 참고
 
 - 서버 컴포넌트, Server Action, Route Handler에서 `import { prisma } from "@/lib/prisma"`로 사용합니다.
